@@ -123,7 +123,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
               To maintain Fileficx as a 100% free public service for students and applicants worldwide, we partner with Google AdSense (Publisher ID: <code className="text-xs bg-[var(--input-inner-bg)] px-2 py-0.5 rounded-md border border-[var(--border-subtle)] font-mono text-[var(--accent)]">ca-pub-2244853446692512</code>) to serve contextual and non-intrusive advertisements.
             </p>
             <p>
-              Google and certified advertising network partners may use cookies and web beacons to serve ads based on prior visits to this or other websites. These cookies do not have access to your uploaded files, local memory, or biometric data.
+              Google and its advertising partners may use cookies and web beacons to serve ads based on prior visits to this or other websites. These cookies do not have access to your uploaded files, local memory, or biometric data.
             </p>
             <p>
               You can review how Google handles data in advertising by reading the <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noreferrer" className="text-[var(--accent)] hover:underline font-semibold">Google Advertising Privacy &amp; Terms</a>. You may personalize or opt out of personalized advertising at any time through <a href="https://myadcenter.google.com/" target="_blank" rel="noreferrer" className="text-[var(--accent)] hover:underline font-semibold">Google My Ad Center</a>.
@@ -135,15 +135,14 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         <section className="mooni-card p-6 sm:p-7 space-y-4">
           <div className="flex items-center gap-2 text-[var(--accent)] font-mono text-xs font-bold uppercase tracking-wider">
             <Sliders className="w-4 h-4" />
-            <span>3. GDPR, UK DPA &amp; International Consent Management (TCF v2.2)</span>
+            <span>3. Your Choices &amp; Rights (EU, UK and Switzerland)</span>
           </div>
           <h3 className="text-base font-bold text-[var(--text-primary)]">
             Your Rights in the European Union, United Kingdom, and Switzerland
           </h3>
           <div className="space-y-3 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
             <p>
-              In accordance with the General Data Protection Regulation (GDPR) and the IAB Europe Transparency and Consent Framework (TCF v2.2), users residing in the European Economic Area, UK, and Switzerland are presented with a Google-Certified Consent Management Platform (CMP).
-            </p>
+              Under the GDPR and UK data protection law you can choose whether advertising cookies are used. When you first visit, we show a privacy banner where you can accept ads, decline them (which turns ads off on this site), or manage preferences. We store your choice in your browser so we can respect it on later visits.</p>
             <p>
               You maintain full legal authority to grant, customize, or revoke consent for ad personalization, audience measurements, and essential cookies at any moment.
             </p>

@@ -14,7 +14,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 const setAttr = (html, re, value) => html.replace(re, (_, pre) => `${pre}${esc(value)}"`);
 
 for (const route of ROUTES) {
-  const [, page = 'home', slug] = route.split('/');
+  const [, page = 'home', slug] = route.split('/').filter((x, i) => x || i === 0);
   const seo = seoFor(page || 'home', slug);
   const url = SITE_URL + seo.path;
   let html = template.replace('<!--app-html-->', render(route));
@@ -61,7 +61,7 @@ for (const route of ROUTES) {
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${ROUTES.map((r) => `  <url><loc>${SITE_URL}${r === '/' ? '/' : r}</loc><lastmod>${today}</lastmod><priority>${r === '/' ? '1.0' : r.startsWith('/guides') ? '0.8' : '0.5'}</priority></url>`).join('\n')}
+${ROUTES.map((r) => `  <url><loc>${SITE_URL}${r}</loc><lastmod>${today}</lastmod><priority>${r === '/' ? '1.0' : r.startsWith('/guides') ? '0.8' : '0.5'}</priority></url>`).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);

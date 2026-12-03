@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ShieldCheck, Settings, X, Lock } from 'lucide-react';
+import { setAdsConsent } from '../ads';
 
 export interface ConsentSettings {
   necessary: boolean;
@@ -28,7 +29,9 @@ export const ConsentBanner: React.FC = () => {
       setIsVisible(true);
     } else {
       try {
-        setConsent(JSON.parse(savedConsent));
+        const saved = JSON.parse(savedConsent);
+        setConsent(saved);
+        setAdsConsent(saved.advertising !== false, saved.personalization !== false);
       } catch (e) {
         setIsVisible(true);
       }
@@ -50,9 +53,7 @@ export const ConsentBanner: React.FC = () => {
     setIsVisible(false);
     setShowPreferences(false);
 
-    if (typeof window !== 'undefined') {
-      (window as any).google_cmp_consent = finalData;
-    }
+    setAdsConsent(finalData.advertising, finalData.personalization);
   };
 
   const handleConsentAll = () => {
@@ -84,7 +85,7 @@ export const ConsentBanner: React.FC = () => {
   return (
     <aside
       className="fixed bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 max-w-4xl mx-auto z-50 animate-slide-up"
-      aria-label="Google Certified Privacy & Cookie Consent Management"
+      aria-label="Privacy and cookie preferences"
     >
       <div className="bg-[var(--bg-card)] border-2 border-[var(--accent)] rounded-2xl p-4 sm:p-5 shadow-2xl backdrop-blur-lg">
         {!showPreferences ? (
@@ -97,14 +98,11 @@ export const ConsentBanner: React.FC = () => {
               <div className="space-y-1 text-xs">
                 <div className="flex items-center gap-2">
                   <h3 className="font-bold text-[var(--text-primary)] text-sm">
-                    Privacy & Cookie Preferences (EEA / UK / Swiss TCF v2.2)
+                    Privacy &amp; cookie preferences
                   </h3>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-subtle)] text-[var(--accent)]">
-                    Certified CMP
-                  </span>
                 </div>
                 <p className="text-[var(--text-muted)] leading-relaxed">
-                  We and our Google AdSense partners process data (such as cookie IDs & device attributes) to deliver personalized ads, analyze site traffic, and protect serverless processing. Your personal document files never touch any server.
+                  We use cookies to show ads through Google AdSense and to understand how the site is used. Declining turns ads off on this site. Your files are never uploaded; they stay in your browser.
                 </p>
               </div>
             </div>
@@ -176,7 +174,7 @@ export const ConsentBanner: React.FC = () => {
                   />
                 </div>
                 <p className="text-[10px] text-[var(--text-muted)]">
-                  Allows Google AdSense partners to serve tailored relevant advertisements.
+                  Allows Google AdSense to show ads. Turn off to see no ads.
                 </p>
               </div>
 

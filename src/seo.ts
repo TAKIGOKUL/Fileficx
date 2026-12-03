@@ -21,23 +21,23 @@ export function seoFor(page: string, slug?: string): PageSeo {
   switch (page) {
     case 'about':
       return {
-        path: '/about',
+        path: '/about/',
         title: 'About Fileficx: Private, In-Browser File Formatting',
         description: 'Why we built Fileficx and how it formats application photos, signatures and documents without uploading them anywhere.',
         ads: true,
       };
     case 'privacy':
-      return { path: '/privacy', title: 'Privacy Policy | Fileficx', description: 'How Fileficx handles data, cookies and advertising. Your files are processed only on your device.', ads: false };
+      return { path: '/privacy/', title: 'Privacy Policy | Fileficx', description: 'How Fileficx handles data, cookies and advertising. Your files are processed only on your device.', ads: false };
     case 'terms':
-      return { path: '/terms', title: 'Terms and Conditions | Fileficx', description: 'Terms of use for the Fileficx photo and document formatting tools.', ads: false };
+      return { path: '/terms/', title: 'Terms and Conditions | Fileficx', description: 'Terms of use for the Fileficx photo and document formatting tools.', ads: false };
     case 'contact':
-      return { path: '/contact', title: 'Contact & Support | Fileficx', description: 'Get help with Fileficx or send feedback about photo, signature and document formatting.', ads: false };
+      return { path: '/contact/', title: 'Contact & Support | Fileficx', description: 'Get help with Fileficx or send feedback about photo, signature and document formatting.', ads: false };
     case 'guides': {
       const g = slug ? getGuide(slug) : undefined;
-      if (slug && !g) return { path: `/guides/${slug}`, title: 'Guide not found | Fileficx', description: DEFAULT_DESCRIPTION, ads: false };
-      if (g) return { path: `/guides/${g.slug}`, title: `${g.title} | Fileficx Guides`, description: g.summary, ads: true };
+      if (slug && !g) return { path: `/guides/${slug}/`, title: 'Guide not found | Fileficx', description: DEFAULT_DESCRIPTION, ads: false };
+      if (g) return { path: `/guides/${g.slug}/`, title: `${g.title} | Fileficx Guides`, description: g.summary, ads: true };
       return {
-        path: '/guides',
+        path: '/guides/',
         title: 'Guides: Photo, Signature & PDF Requirements | Fileficx',
         description: 'Plain-language guides on application photo sizes, signatures, DPI, PDF compression and keeping your documents private.',
         ads: true,
@@ -54,4 +54,4 @@ export function seoFor(page: string, slug?: string): PageSeo {
 }
 
 /** Every URL that should be pre-rendered and listed in the sitemap. */
-export const ROUTES: string[] = ['/', '/guides', ...GUIDES.map((g) => `/guides/${g.slug}`), '/about', '/contact', '/privacy', '/terms'];
+export const ROUTES: string[] = ['/', '/guides/', ...GUIDES.map((g) => `/guides/${g.slug}/`), '/about/', '/contact/', '/privacy/', '/terms/'];

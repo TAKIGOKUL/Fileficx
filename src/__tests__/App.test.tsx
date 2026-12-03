@@ -81,7 +81,7 @@ describe('App Component', () => {
     expect(screen.getByText(/Get your application files right the first time/i)).toBeDefined();
 
     fireEvent.click(screen.getByText(/DPI vs Pixels: What Application Forms Actually Mean/i));
-    expect(window.location.pathname).toBe('/guides/dpi-vs-pixels-explained');
+    expect(window.location.pathname).toBe('/guides/dpi-vs-pixels-explained/');
     expect(screen.getByRole('heading', { name: /Pixels are the image itself/i })).toBeDefined();
   });
 

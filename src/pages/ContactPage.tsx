@@ -21,17 +21,29 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
   const [topic, setTopic] = useState('Suggest a New Portal Preset');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Delivered through Netlify Forms (see the hidden "contact" form in the page HTML)
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!email.trim() || !message.trim()) return;
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
+    if (!email.trim() || !message.trim() || sending) return;
+    setSending(true);
+    setSendError(null);
+    try {
+      const body = new URLSearchParams({ 'form-name': 'contact', name, email, topic, message, 'bot-field': '' });
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
+      if (!res.ok) throw new Error(String(res.status));
+      setSubmitted(true);
       setName('');
       setEmail('');
       setMessage('');
-    }, 4000);
+      setTimeout(() => setSubmitted(false), 6000);
+    } catch {
+      setSendError('Your message could not be sent. Please try again, or reach us on Telegram using the link on this page.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -94,7 +106,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={handleSubmit} className="space-y-4">
+              <input type="hidden" name="form-name" value="contact" />
+              <p hidden>
+                <label>
+                  Don’t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                </label>
+              </p>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -103,6 +121,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   </label>
                   <input
                     type="text"
+                    name="name"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -117,6 +136,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   </label>
                   <input
                     type="email"
+                    name="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -131,6 +151,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   Subject Category
                 </label>
                 <select
+                  name="topic"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   className="w-full bg-[var(--input-inner-bg)] border border-[var(--border-subtle)] rounded-xl p-3 text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)] font-medium transition-colors"
@@ -148,6 +169,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   Message Details
                 </label>
                 <textarea
+                  name="message"
                   rows={4}
                   required
                   value={message}
@@ -157,12 +179,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                 />
               </div>
 
+              {sendError && (
+                <p role="alert" className="text-xs font-medium text-[var(--danger)]">
+                  {sendError}
+                </p>
+              )}
+
               <button
                 type="submit"
+                disabled={sending}
                 className="w-full btn btn-primary py-3 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[var(--accent)]/30 hover:scale-[1.01] active:scale-98 transition-all"
               >
                 <Send className="w-4 h-4" />
-                <span>Transmit Dispatch</span>
+                <span>{sending ? 'Sending…' : 'Send message'}</span>
               </button>
 
             </form>

@@ -73,7 +73,7 @@ export const App: React.FC<AppProps> = ({ initialPath = '/' }) => {
     const next = parsePath(page === 'home' ? '' : page);
     setRoute(next);
     if (typeof window !== 'undefined') {
-      const newUrl = next.page === 'home' ? '/' : `/${next.page}${next.slug ? `/${next.slug}` : ''}`;
+      const newUrl = next.page === 'home' ? '/' : `/${next.page}/${next.slug ? `${next.slug}/` : ''}`;
       if (window.location.pathname !== newUrl) {
         window.history.pushState(null, '', newUrl);
       }
